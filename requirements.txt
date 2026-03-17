@@ -1,0 +1,26 @@
+# Web Framework
+fastapi==0.110.0
+uvicorn[standard]==0.27.1
+
+# Database & ORM
+sqlalchemy==2.0.28
+asyncpg==0.29.0
+alembic==1.13.1
+
+# Configuration & Validation
+pydantic==2.6.3
+pydantic-settings==2.2.1
+python-dotenv==1.0.1
+
+# Security & Auth
+# Using argon2 as the preferred hasher for HealthTech compliance
+python-jose[cryptography]==3.3.3
+passlib[argon2]==1.7.4
+
+# Cache & Traffic Control
+redis==5.0.3
+
+# Testing
+pytest==8.0.2
+pytest-asyncio==0.23.5
+httpx==0.27.0
