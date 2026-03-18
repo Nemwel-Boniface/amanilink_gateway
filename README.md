@@ -1,4 +1,4 @@
-# 🏥 AmaniLink Gateway
+# AmaniLink Gateway
 
 > *Amani (Swahili) - Peace, Safety.*
 
@@ -86,6 +86,17 @@ amanilink_gateway/
 - PostgreSQL running locally
 - (Optional) Redis for idempotency store
 
+### Standard Environment Setup Workflow
+
+Use this every time you clone or restructure the project:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+pip list
+```
+
 ### Steps
 
 ```bash
@@ -100,11 +111,23 @@ source venv/bin/activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
+# 3.1 Verify installed packages
+pip list
+
 # 4. Configure environment variables
 cp .env.example .env
 # Edit .env with your DB credentials and secret key
 
 # 5. Run the development server
+make run or
+uvicorn app.main:app --reload
+```
+
+### Alternative Run Command
+
+If you prefer running Uvicorn directly:
+
+```bash
 uvicorn app.main:app --reload
 ```
 
