@@ -14,7 +14,7 @@ python-dotenv==1.0.1
 
 # Security & Auth
 # Using argon2 as the preferred hasher for HealthTech compliance
-python-jose[cryptography]==3.3.3
+python-jose[cryptography]==3.5.0
 passlib[argon2]==1.7.4
 argon2-cffi==25.1.0
 

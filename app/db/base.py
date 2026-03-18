@@ -1,3 +1,8 @@
+"""SQLAlchemy declarative base definition.
+
+All ORM models inherit from Base so SQLAlchemy can track table metadata.
+"""
+
 from sqlalchemy.orm import DeclarativeBase
 
 

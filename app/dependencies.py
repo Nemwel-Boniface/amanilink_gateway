@@ -1,3 +1,9 @@
+"""Reusable FastAPI dependencies.
+
+This file contains shared dependency functions, such as the current-user
+auth guard used to protect routes.
+"""
+
 from typing import Optional
 
 from fastapi import Depends, Header, HTTPException, status

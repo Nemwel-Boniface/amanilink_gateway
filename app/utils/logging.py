@@ -1,3 +1,8 @@
+"""Application logging helpers.
+
+This file configures a shared logger and ensures each log record has a trace ID.
+"""
+
 import logging
 import sys
 

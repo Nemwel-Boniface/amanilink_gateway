@@ -1,3 +1,9 @@
+"""Database engine and session management.
+
+This file creates the async DB engine, the session factory, and helpers
+for dependency injection and startup table initialization.
+"""
+
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.config import settings

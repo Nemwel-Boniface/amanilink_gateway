@@ -1,3 +1,8 @@
+"""User repository.
+
+This file contains database operations for the users table.
+"""
+
 from typing import Optional
 from uuid import UUID
 

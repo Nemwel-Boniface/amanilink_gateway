@@ -1,3 +1,9 @@
+"""This is the application entrypoint.
+
+This file creates the FastAPI app, attaches middleware, includes routes,
+and runs startup/shutdown tasks.
+"""
+
 import uuid
 import uvicorn
 from contextlib import asynccontextmanager

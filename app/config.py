@@ -1,3 +1,9 @@
+"""Application settings.
+
+This file loads environment variables from .env and exposes typed settings
+used by the rest of the app.
+"""
+
 from typing import Optional
 
 from pydantic import Field
@@ -17,7 +23,6 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
 
     DATABASE_URL: str = Field(
-        default="postgresql+asyncpg://postgres:postgres@localhost:5432/amanilink",
         validation_alias="DATABASE_URL",
     )
 

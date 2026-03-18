@@ -1,3 +1,8 @@
+"""Security helpers.
+
+This file handles password hashing/verification and JWT creation/validation.
+"""
+
 import uuid
 from datetime import datetime, timedelta, timezone
 

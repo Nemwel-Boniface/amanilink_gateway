@@ -1,3 +1,8 @@
+"""User ORM model.
+
+This file defines the users table shape and default column behavior.
+"""
+
 import uuid
 from datetime import datetime
 

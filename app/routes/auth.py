@@ -1,3 +1,9 @@
+"""This file contains the authentication routes.
+
+This file defines auth API endpoints and keeps handlers thin by delegating
+business logic to the AuthService.
+"""
+
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status

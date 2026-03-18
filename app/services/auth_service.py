@@ -1,3 +1,9 @@
+"""This is the authentication service layer.
+
+This file holds auth business logic such as registration, login,
+token refresh, logout, and token blacklist management.
+"""
+
 from datetime import datetime, timezone
 from typing import Optional, Tuple
 

@@ -1,3 +1,8 @@
+"""User/auth schemas.
+
+This file defines request and response data models for auth endpoints.
+"""
+
 from datetime import datetime
 from typing import Optional
 from uuid import UUID
