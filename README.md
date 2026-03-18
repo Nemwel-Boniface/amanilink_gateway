@@ -144,6 +144,212 @@ Interactive docs available at `http://localhost:8000/docs`
 
 ---
 
+## User Auth Test Data (Postman)
+
+Base URL used below:
+
+`http://localhost:8000`
+
+Auth base path:
+
+`http://localhost:8000/api/v1/auth`
+
+### 1. Register User
+
+- Method: `POST`
+- Full Endpoint: `http://localhost:8000/api/v1/auth/register`
+- Headers:
+	- `Content-Type: application/json`
+- Body:
+
+```json
+{
+	"username": "nemwelb",
+	"email": "nemwelb@amanilink.com",
+	"password": "StrongPass123",
+	"first_name": "Nemwel",
+	"last_name": "Boniface"
+}
+```
+
+- Example Success Response (`201 Created`):
+
+```json
+{
+	"user": {
+		"id": "8ed2e08d-6c1d-4f8c-9b57-6fb4f8182c7a",
+		"username": "nemwelb",
+		"email": "nemwelb@amanilink.com",
+		"first_name": "Nemwel",
+		"last_name": "Boniface",
+		"is_active": true,
+		"is_staff": false,
+		"created_at": "2026-03-18T10:35:22.123456+00:00"
+	},
+	"access": "<ACCESS_TOKEN>",
+	"refresh": "<REFRESH_TOKEN>"
+}
+```
+
+- Example Error Response (`400 Bad Request`, duplicate email):
+
+```json
+{
+	"detail": "Email already registered"
+}
+```
+
+### 2. Login
+
+- Method: `POST`
+- Full Endpoint: `http://localhost:8000/api/v1/auth/login`
+- Headers:
+	- `Content-Type: application/json`
+- Body:
+
+```json
+{
+	"email": "nemwelb@amanilink.com",
+	"password": "StrongPass123"
+}
+```
+
+- Example Success Response (`200 OK`):
+
+```json
+{
+	"user": {
+		"id": "8ed2e08d-6c1d-4f8c-9b57-6fb4f8182c7a",
+		"username": "nemwelb",
+		"email": "nemwelb@amanilink.com",
+		"first_name": "Nemwel",
+		"last_name": "Boniface",
+		"is_active": true,
+		"is_staff": false,
+		"created_at": "2026-03-18T10:35:22.123456+00:00"
+	},
+	"access": "<ACCESS_TOKEN>",
+	"refresh": "<REFRESH_TOKEN>"
+}
+```
+
+- Example Error Response (`401 Unauthorized`):
+
+```json
+{
+	"detail": "Invalid email or password"
+}
+```
+
+### 3. Refresh Access Token
+
+- Method: `POST`
+- Full Endpoint: `http://localhost:8000/api/v1/auth/refresh`
+- Headers:
+	- `Content-Type: application/json`
+- Body:
+
+```json
+{
+	"refresh": "<REFRESH_TOKEN>"
+}
+```
+
+- Example Success Response (`200 OK`):
+
+```json
+{
+	"access": "<NEW_ACCESS_TOKEN>",
+	"refresh": "<NEW_OR_SAME_REFRESH_TOKEN>"
+}
+```
+
+- Example Error Response (`401 Unauthorized`):
+
+```json
+{
+	"detail": "Token has been revoked"
+}
+```
+
+### 4. Get Current User (Me)
+
+- Method: `GET`
+- Full Endpoint: `http://localhost:8000/api/v1/auth/me`
+- Headers:
+	- `Authorization: Bearer <ACCESS_TOKEN>`
+
+- Example Success Response (`200 OK`):
+
+```json
+{
+	"id": "8ed2e08d-6c1d-4f8c-9b57-6fb4f8182c7a",
+	"username": "nemwelb",
+	"email": "nemwelb@amanilink.com",
+	"first_name": "Nemwel",
+	"last_name": "Boniface",
+	"is_active": true,
+	"is_staff": false,
+	"created_at": "2026-03-18T10:35:22.123456+00:00"
+}
+```
+
+- Example Error Response (`401 Unauthorized`, missing header):
+
+```json
+{
+	"detail": "Missing Authorization header"
+}
+```
+
+### 5. Logout
+
+- Method: `POST`
+- Full Endpoint: `http://localhost:8000/api/v1/auth/logout`
+- Headers:
+	- `Content-Type: application/json`
+	- `Authorization: Bearer <ACCESS_TOKEN>`
+- Body:
+
+```json
+{
+	"refresh": "<REFRESH_TOKEN>"
+}
+```
+
+- Example Success Response (`200 OK`):
+
+```json
+{
+	"message": "Successfully logged out and tokens revoked"
+}
+```
+
+### Optional: Health Check
+
+- Method: `GET`
+- Full Endpoint: `http://localhost:8000/health`
+
+- Example Success Response (`200 OK`):
+
+```json
+{
+	"status": "online",
+	"version": "1.0.0"
+}
+```
+
+### Suggested Postman Test Flow
+
+1. Call `register` and store `access` and `refresh`.
+2. Call `login` to validate credentials and get a fresh token pair.
+3. Call `me` with `Authorization: Bearer <access>`.
+4. Call `refresh` with `refresh` token.
+5. Call `logout` with access header and refresh token body.
+6. Call `me` again using old access token to confirm revocation behavior.
+
+---
+
 ## License
 
 MIT License. See [LICENSE](./LICENSE) for details.
