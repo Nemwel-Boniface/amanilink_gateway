@@ -16,6 +16,7 @@ python-dotenv==1.0.1
 # Using argon2 as the preferred hasher for HealthTech compliance
 python-jose[cryptography]==3.3.3
 passlib[argon2]==1.7.4
+argon2-cffi==25.1.0
 
 # Cache & Traffic Control
 redis==5.0.3

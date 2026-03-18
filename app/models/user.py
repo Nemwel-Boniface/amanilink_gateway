@@ -56,7 +56,7 @@ class User(Base, TimestampMixin):
     last_name: Mapped[str | None] = mapped_column(String(150))
 
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    is_staff: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_staff: Mapped[bool] = mapped_column(Boolean, default=True)
 
     def __repr__(self) -> str:
         return f"<User {self.email}>"

@@ -348,6 +348,34 @@ Auth base path:
 5. Call `logout` with access header and refresh token body.
 6. Call `me` again using old access token to confirm revocation behavior.
 
+### Reset Database for Repeat Testing
+
+Use one of the options below when you want to test from a clean state.
+
+Option A: Clear user/auth records only (keeps tables)
+
+```bash
+PGPASSWORD=root psql -h localhost -U nemwel -d amanilink -c "TRUNCATE TABLE users CASCADE;"
+```
+
+Option B: Full schema reset (drops all tables in `public`)
+
+```bash
+PGPASSWORD=root psql -h localhost -U nemwel -d amanilink -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+```
+
+After Option B, restart the API so tables are recreated at startup:
+
+```bash
+make run
+```
+
+Quick verification command:
+
+```bash
+PGPASSWORD=root psql -h localhost -U nemwel -d amanilink -c "SELECT COUNT(*) AS total_users FROM users;"
+```
+
 ---
 
 ## License

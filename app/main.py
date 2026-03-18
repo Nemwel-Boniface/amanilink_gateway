@@ -6,6 +6,7 @@ from typing import Callable
 from fastapi import FastAPI, Request
 
 from app.config import settings
+from app.db.session import init_db
 from app.routes import auth as auth_router
 from app.services.auth_service import get_blacklist_manager
 from app.utils.logging import logger
@@ -18,6 +19,7 @@ async def lifespan(app: FastAPI):
     Ensures Redis connections are opened and closed gracefully.
     """
     logger.info("Initializing AmaniLink Gateway services...", extra={"trace_id": "system-startup"})
+    await init_db()
     bl = get_blacklist_manager()
     await bl.init()
 
